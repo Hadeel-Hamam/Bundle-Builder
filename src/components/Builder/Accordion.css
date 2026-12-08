@@ -1,0 +1,71 @@
+.accordion {
+    width: 65%;
+}
+
+.step {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    border-radius: 10px;
+    padding-top: 15px;
+}
+
+.step-open {
+    background-color: #EDF4FF;
+}
+
+.step-number {
+    color: #484848;
+    font-size: 12px;
+    padding: 0px 15px;
+}
+
+.accordion-step {
+    padding: 20px 15px;
+    cursor: pointer;
+    border-width: 0.5px 0px 0.5px 0px;
+    border-style: solid;
+    border-color: #1F1F1F;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.step-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 3px;
+}
+
+.accordion-step-open {
+    border-bottom: none;
+}
+
+.step-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 22px;
+    font-weight: 600;
+    color: #0B0D10;
+}
+
+.selected-count {
+    font-size: 14px;
+    color: #4E2FD2;
+}
+
+.step-body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    justify-content: center;
+    padding-bottom: 15px;
+}
