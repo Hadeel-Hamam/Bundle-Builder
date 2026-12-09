@@ -55,7 +55,6 @@ export function ReviewPanel() {
                         onChange={(n) =>
                           dispatch({ type: "SET_QTY", key: line.key, qty: n })
                         }
-                        max={line.product.defaultQty}
                       />
 
                       <span className="review-line-price">

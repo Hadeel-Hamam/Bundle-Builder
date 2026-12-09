@@ -74,7 +74,6 @@ export function ProductCard({ product }: { product: Product }) {
                   qty: n,
                 })
               }
-              max={product.defaultQty}
             />
           }
 
