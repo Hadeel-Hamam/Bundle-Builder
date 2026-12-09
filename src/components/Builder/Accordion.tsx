@@ -8,6 +8,8 @@ export function Accordion() {
 
   return (
     <div className="accordion">
+      {/* view only on mobile */}
+      <div className="mobile-title" >Let’s get started!</div>
       {data.steps.map((step, index) => {
         const isOpen = state.openStep === index;
         // const hasNext = index < data.steps.length - 1;

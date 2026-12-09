@@ -3,3 +3,11 @@
     display: flex;
     gap: 20px;
 }
+
+@media (max-width: 441px) {
+    .App {
+        display: block;
+        padding: 0;
+        padding-top: 31px;
+    }
+}

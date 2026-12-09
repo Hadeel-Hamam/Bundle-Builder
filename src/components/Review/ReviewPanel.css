@@ -228,3 +228,10 @@
     font-size: 14px;
     font-style: italic;
 }
+
+@media (max-width: 441px) {
+    .review-panel {
+        width: 100%;
+        min-width: 0;
+    }
+}

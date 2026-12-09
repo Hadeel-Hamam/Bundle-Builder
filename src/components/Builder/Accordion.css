@@ -81,3 +81,39 @@
     justify-self: center;
     width: calc(50% - var(--gap) / 2);
 }
+
+.mobile-title {
+    display: none;
+}
+
+@media (max-width: 441px) {
+    .mobile-title {
+        display: block;
+        font-size: 31.88px;
+        font-weight: 700;
+        color: #1F1F1F;
+        text-align: center;
+    }
+
+    .accordion {
+        width: 100%;
+    }
+
+    .accordion-step {
+        gap: 3px;
+    }
+
+    .step-title {
+        font-size: 18px;
+    }
+
+    .cards {
+        grid-template-columns: repeat(1, 1fr);
+    }
+
+    .cards>.card:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+        justify-self: center;
+        width: 100%;
+    }
+}
