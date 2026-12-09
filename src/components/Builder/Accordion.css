@@ -86,7 +86,7 @@
     display: none;
 }
 
-@media (max-width: 441px) {
+@media (max-width: 768px) {
     .mobile-title {
         display: block;
         font-size: 31.88px;
@@ -109,6 +109,10 @@
 
     .cards {
         grid-template-columns: repeat(1, 1fr);
+
+        .card {
+            justify-content: space-evenly;
+        }
     }
 
     .cards>.card:last-child:nth-child(odd) {
@@ -116,4 +120,21 @@
         justify-self: center;
         width: 100%;
     }
+}
+
+@media (min-width: 768px) and (max-width: 992px) {
+    .accordion {
+        width: 100%;
+    }
+
+    .cards {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .cards>.card:last-child:nth-child(odd) {
+        grid-column: auto;
+        justify-self: stretch;
+        width: 100%;
+    }
+
 }

@@ -24,6 +24,12 @@
     padding: 20px 15px 31px;
 }
 
+.review-body-content {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
 .review-title {
     color: #1f1f1f;
     font-size: 22px;
@@ -229,9 +235,21 @@
     font-style: italic;
 }
 
-@media (max-width: 441px) {
+@media (max-width: 992px) {
     .review-panel {
         width: 100%;
         min-width: 0;
+    }
+}
+
+@media (min-width: 768px) and (max-width: 992px) {
+    .review-body {
+        flex-direction: row;
+        gap: 52px;
+        justify-content: space-between;
+    }
+
+    .review-body-content {
+        width: 50%;
     }
 }

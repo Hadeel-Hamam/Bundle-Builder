@@ -101,3 +101,14 @@
     color: #D8392B;
     text-decoration: line-through;
 }
+
+@media (min-width: 768px) and (max-width: 992px) {
+    .card {
+        flex-direction: column;
+    }
+
+    .price {
+        display: flex;
+        flex-wrap: wrap;
+    }
+}

@@ -25,69 +25,71 @@ export function ReviewPanel() {
     <div className="review-panel">
       <div className="review">REVIEW</div>
       <div className="review-body">
-        <div className="review-title">Your security system</div>
-        <div className="review-subtitle">
-          Review your personalized protection system designed to keep what
-          matters most safe.
-        </div>
+        <div className="review-body-content">
+          <div className="review-title">Your security system</div>
+          <div className="review-subtitle">
+            Review your personalized protection system designed to keep what
+            matters most safe.
+          </div>
 
-        {groupedLines.map((group) => (
-          <div className="review-lines" key={group.name}>
-            <div className="system-type">{group.name}</div>
-            <div className="items">
-              {group.lines.map((line) => (
-                <div className="review-line" key={line.key}>
-                  <div>
-                    <img
-                      src={line.variant?.image ?? line.product.image}
-                      alt=""
-                    />
-                    <span className="review-item-title">
-                      {line.product.title}
-                      {line.variant ? " (" + line.variant.label + ")" : ""}
-                    </span>
-                  </div>
-                  <div>
-                    <QuantityStepper
-                      value={line.qty}
-                      disabled={line.product.required}
-                      onChange={(n) =>
-                        dispatch({ type: "SET_QTY", key: line.key, qty: n })
-                      }
-                      max={line.product.defaultQty}
-                    />
+          {groupedLines.map((group) => (
+            <div className="review-lines" key={group.name}>
+              <div className="system-type">{group.name}</div>
+              <div className="items">
+                {group.lines.map((line) => (
+                  <div className="review-line" key={line.key}>
+                    <div>
+                      <img
+                        src={line.variant?.image ?? line.product.image}
+                        alt=""
+                      />
+                      <span className="review-item-title">
+                        {line.product.title}
+                        {line.variant ? " (" + line.variant.label + ")" : ""}
+                      </span>
+                    </div>
+                    <div>
+                      <QuantityStepper
+                        value={line.qty}
+                        disabled={line.product.required}
+                        onChange={(n) =>
+                          dispatch({ type: "SET_QTY", key: line.key, qty: n })
+                        }
+                        max={line.product.defaultQty}
+                      />
 
-                    <span className="review-line-price">
-                      {line.product.comparePrice && (
-                        <div className="comparePrice">
-                          {formatPrice(line.product.comparePrice * line.qty)}
+                      <span className="review-line-price">
+                        {line.product.comparePrice && (
+                          <div className="comparePrice">
+                            {formatPrice(line.product.comparePrice * line.qty)}
+                          </div>
+                        )}{" "}
+                        <div className="currentPrice">
+                          {formatPrice(line.product.price * line.qty)}
                         </div>
-                      )}{" "}
-                      <div className="currentPrice">
-                        {formatPrice(line.product.price * line.qty)}
-                      </div>
-                    </span>
+                      </span>
+                    </div>
                   </div>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
-          </div>
-        ))}
+          ))}
 
-        <div className="shipping-container">
-          <div className="shipping">
-            <img
-              className="shipping-img"
-              src="/images/shipping.png"
-              alt="Shipping"
-            />
-            <span className="shipping-text">Fast Shipping</span>
-          </div>
-          <span className="review-line-price">
-            <div className="comparePrice">{formatPrice(5.99)}</div>
+          <div className="shipping-container">
+            <div className="shipping">
+              <img
+                className="shipping-img"
+                src="/images/shipping.png"
+                alt="Shipping"
+              />
+              <span className="shipping-text">Fast Shipping</span>
+            </div>
+            <span className="review-line-price">
+              <div className="comparePrice">{formatPrice(5.99)}</div>
 
-            <div className="currentPrice">FREE</div>
-          </span>
+              <div className="currentPrice">FREE</div>
+            </span>
+          </div>
         </div>
 
         <div className="total-container">

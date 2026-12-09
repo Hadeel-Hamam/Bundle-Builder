@@ -4,10 +4,17 @@
     gap: 20px;
 }
 
-@media (max-width: 441px) {
+@media (max-width: 768px) {
     .App {
         display: block;
         padding: 0;
         padding-top: 31px;
+    }
+}
+
+@media (min-width: 768px) and (max-width: 992px) {
+    .App {
+        display: block;
+        padding: 3rem 2rem;
     }
 }
