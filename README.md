@@ -4,6 +4,10 @@ A front-end implementation of the "Bundle Builder" product configurator, built f
 
 Users move through four steps (cameras, plan, sensors, accessories), set quantities per product and per colour variant, and see a live summary with totals, savings and the monthly price.
 
+## Live demo
+
+[Try the Bundle Builder](https://bundle-builder-hadeel.vercel.app/)
+
 ## Tech stack
 
 - React + TypeScript
