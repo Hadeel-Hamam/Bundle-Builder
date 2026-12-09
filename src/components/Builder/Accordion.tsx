@@ -47,14 +47,17 @@ export function Accordion() {
                       <ProductCard key={p.id} product={p} />
                     ))}
                   </div>
-                  <button
-                    className="button-outline"
-                    onClick={() =>
-                      dispatch({ type: "OPEN_STEP", index: index + 1 })
-                    }
-                  >
-                    {step.nextLabel}
-                  </button>
+
+                  {step.nextLabel && index < data.steps.length - 1 && (
+                    <button
+                      className="button-outline"
+                      onClick={() =>
+                        dispatch({ type: "OPEN_STEP", index: index + 1 })
+                      }
+                    >
+                      {step.nextLabel}
+                    </button>
+                  )}
                 </div>
               )}
             </div>

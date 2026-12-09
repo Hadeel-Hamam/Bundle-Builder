@@ -59,7 +59,7 @@ export function ReviewPanel() {
           <div className="shipping">
             <img
               className="shipping-img"
-              src="/public/images/shipping.png"
+              src="/images/shipping.png"
               alt="Shipping"
             />
             <span className="shipping-text">Fast Shipping</span>
@@ -76,7 +76,7 @@ export function ReviewPanel() {
             <div className="total">
               <img
                 className="satisfaction-img"
-                src="/public/images/satisfaction.png"
+                src="/images/satisfaction.png"
                 alt="Satisfaction"
               />
               <div className="total-text">

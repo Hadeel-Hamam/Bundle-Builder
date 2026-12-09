@@ -101,6 +101,61 @@
           ]
         }
       ]
+    },
+    {
+      "id": "plan",
+      "title": "Choose your plan",
+      "icon": "/images/plan.svg",
+      "nextLabel": "Next: Choose your sensors",
+      "products": [
+        {
+          "id": "cam-unlimited",
+          "title": "Cam Unlimited",
+          "description": "Unlimited cameras, 14-day cloud history and person detection.",
+          "image": "/images/cam-unlimited.svg",
+          "price": 9.99,
+          "comparePrice": 12.99,
+          "priceSuffix": "/mo"
+        }
+      ]
+    },
+    {
+      "id": "sensors",
+      "title": "Choose your sensors",
+      "icon": "/images/sensor.svg",
+      "nextLabel": "Next: Add extra protection",
+      "products": [
+        {
+          "id": "sense-motion",
+          "title": "Wyze Sense Motion Sensor",
+          "description": "Know the moment motion is detected.",
+          "image": "/images/sense-motion.png",
+          "price": 29.99
+        },
+        {
+          "id": "sense-hub",
+          "title": "Wyze Sense Hub",
+          "description": "Required to connect your sensors.",
+          "image": "/images/sense-hub.png",
+          "price": 0,
+          "comparePrice": 29.92,
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "accessories",
+      "title": "Add extra protection",
+      "icon": "/images/protection.svg",
+      "products": [
+        {
+          "id": "microsd-256",
+          "title": "Wyze MicroSD Card (256GB)",
+          "description": "Local video storage for your cameras.",
+          "image": "/images/microsd.png",
+          "price": 20.98
+        }
+      ]
     }
   ]
 }
