@@ -144,7 +144,7 @@
         },
         {
           "id": "sense-hub",
-          "title": "Wyze Sense Hub",
+          "title": "Wyze Sense Hub (Required)",
           "description": "Required to connect your sensors.",
           "image": "/images/sense-hub.png",
           "price": 0,

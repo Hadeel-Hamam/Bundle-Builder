@@ -66,6 +66,7 @@ export function ProductCard({ product }: { product: Product }) {
           /> */
             <QuantityStepper
               value={qty}
+              disabled={product.required}
               onChange={(n) =>
                 dispatch({
                   type: "SET_QTY",

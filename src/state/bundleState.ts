@@ -44,13 +44,34 @@ export function bundleReducer(
 ): BundleState {
   switch (action.type) {
     case "SET_QTY":
-      return {
-        ...state,
-        quantities: {
+      {
+        const quantities = {
           ...state.quantities,
           [action.key]: Math.max(0, action.qty),
-        },
-      };
+        };
+        const hasSelectedProduct = data.steps.some((step) =>
+          step.products.some(
+            (product) =>
+              !product.required &&
+              (product.variants
+                ? product.variants.some(
+                    (variant) =>
+                      (quantities[makeKey(product.id, variant.id)] ?? 0) > 0,
+                  )
+                : (quantities[makeKey(product.id)] ?? 0) > 0),
+          ),
+        );
+
+        for (const step of data.steps) {
+          for (const product of step.products) {
+            if (!product.required) continue;
+            const key = makeKey(product.id, product.variants?.[0]?.id);
+            quantities[key] = hasSelectedProduct ? 1 : 0;
+          }
+        }
+
+        return { ...state, quantities };
+      }
     case "SELECT_VARIANT":
       return {
         ...state,
