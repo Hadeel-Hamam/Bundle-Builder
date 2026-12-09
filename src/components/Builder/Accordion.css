@@ -66,9 +66,18 @@
 }
 
 .cards {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 15px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    --gap: 15px;
+    gap: var(--gap);
     justify-content: center;
     padding-bottom: 15px;
+    width: 100%;
+}
+
+
+.cards>.card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc(50% - var(--gap) / 2);
 }

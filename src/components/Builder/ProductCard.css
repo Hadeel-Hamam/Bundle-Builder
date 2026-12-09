@@ -1,5 +1,5 @@
 .card {
-    width: calc(50% - 8px);
+    /* width: calc(50% - 8px); */
     box-sizing: border-box;
     display: flex;
     background-color: #fff;
