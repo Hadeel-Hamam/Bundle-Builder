@@ -2,6 +2,7 @@
   "steps": [
     {
       "id": "cameras",
+      "name": "CAMERAS",
       "title": "Choose your cameras",
       "icon": "/images/camera.svg",
       "nextLabel": "Next: Choose your plan",
@@ -13,6 +14,7 @@
           "image": "/images/cam-v4.png",
           "price": 27.98,
           "comparePrice": 35.98,
+          "defaultQty": 1,
           "badge": "Save 22%",
           "variants": [
             {
@@ -39,6 +41,7 @@
           "image": "/images/cam-pan-v3.png",
           "price": 34.98,
           "comparePrice": 39.98,
+          "defaultQty": 2,
           "badge": "Save 12%",
           "variants": [
             {
@@ -60,6 +63,7 @@
           "image": "/images/cam-floodlight-v2.png",
           "price": 69.98,
           "comparePrice": 89.98,
+          "defaultQty": 0,
           "badge": "Save 22%",
           "variants": [
             {
@@ -79,7 +83,8 @@
           "title": "Wyze Duo Cam Doorbell",
           "description": "Two cameras. Two views. Double the porch protection.",
           "image": "/images/duo-doorbell.png",
-          "price": 69.98
+          "price": 69.98,
+          "defaultQty": 0
         },
         {
           "id": "battery-cam-pro",
@@ -87,6 +92,7 @@
           "description": "Protect anywhere. See everything in 2.5K HDR. No power outlet or electrician needed.",
           "image": "/images/battery-cam-pro.png",
           "price": 89.98,
+          "defaultQty": 0,
           "variants": [
             {
               "id": "white",
@@ -104,6 +110,7 @@
     },
     {
       "id": "plan",
+      "name": "PLAN",
       "title": "Choose your plan",
       "icon": "/images/plan.svg",
       "nextLabel": "Next: Choose your sensors",
@@ -115,12 +122,14 @@
           "image": "/images/cam-unlimited.svg",
           "price": 9.99,
           "comparePrice": 12.99,
+          "defaultQty": 1,
           "priceSuffix": "/mo"
         }
       ]
     },
     {
       "id": "sensors",
+      "name": "SENSORS",
       "title": "Choose your sensors",
       "icon": "/images/sensor.svg",
       "nextLabel": "Next: Add extra protection",
@@ -130,7 +139,8 @@
           "title": "Wyze Sense Motion Sensor",
           "description": "Know the moment motion is detected.",
           "image": "/images/sense-motion.png",
-          "price": 29.99
+          "price": 29.99,
+          "defaultQty": 2
         },
         {
           "id": "sense-hub",
@@ -139,12 +149,14 @@
           "image": "/images/sense-hub.png",
           "price": 0,
           "comparePrice": 29.92,
+          "defaultQty": 1,
           "required": true
         }
       ]
     },
     {
       "id": "accessories",
+      "name": "ACCESSORIES",
       "title": "Add extra protection",
       "icon": "/images/protection.svg",
       "products": [
@@ -153,7 +165,8 @@
           "title": "Wyze MicroSD Card (256GB)",
           "description": "Local video storage for your cameras.",
           "image": "/images/microsd.png",
-          "price": 20.98
+          "price": 20.98,
+          "defaultQty": 2
         }
       ]
     }

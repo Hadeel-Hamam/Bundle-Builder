@@ -53,7 +53,8 @@ export function ProductCard({ product }: { product: Product }) {
         )}
 
         <div className="product-footer">
-          <QuantityStepper
+          {
+            /* <QuantityStepper
             value={qty}
             onChange={(n) =>
               dispatch({
@@ -62,11 +63,25 @@ export function ProductCard({ product }: { product: Product }) {
                 qty: n,
               })
             }
-          />
+          /> */
+            <QuantityStepper
+              value={qty}
+              onChange={(n) =>
+                dispatch({
+                  type: "SET_QTY",
+                  key: makeKey(product.id, variantId),
+                  qty: n,
+                })
+              }
+              max={product.defaultQty}
+            />
+          }
 
           <div className="price">
             {product.comparePrice && (
-              <div className="comparePrice">{formatPrice(product.comparePrice)}</div>
+              <div className="comparePrice">
+                {formatPrice(product.comparePrice)}
+              </div>
             )}{" "}
             <div>{formatPrice(product.price)}</div>
           </div>

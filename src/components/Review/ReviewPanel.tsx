@@ -1,11 +1,24 @@
 import { useBundle } from "../../state/bundleContext";
-import { formatPrice, getReviewLines, getTotals } from "../../state/selectors";
+import {
+  data,
+  formatPrice,
+  getReviewLines,
+  getTotals,
+} from "../../state/selectors";
 import { QuantityStepper } from "../ui/QuantityStepper";
 import "./ReviewPanel.css";
 
 export function ReviewPanel() {
   const { state, dispatch, save } = useBundle();
   const lines = getReviewLines(state);
+  const groupedLines = data.steps
+    .map((step) => ({
+      name: step.name,
+      lines: lines.filter((line) =>
+        step.products.some((product) => product.id === line.product.id),
+      ),
+    }))
+    .filter((group) => group.lines.length > 0);
   const { total, before, savings } = getTotals(lines);
 
   return (
@@ -18,42 +31,48 @@ export function ReviewPanel() {
           matters most safe.
         </div>
 
-        <div className="review-lines">
-          <div className="system-type">Cameras</div>{" "}
-          {/* TODO: add more categories comes from steps*/}
-          <div className="items">
-            {lines.map((line) => (
-              <div className="review-line" key={line.key}>
-                <div>
-                  <img src={line.variant?.image ?? line.product.image} alt="" />
-                  <span className="review-item-title">
-                    {line.product.title}
-                    {line.variant ? " (" + line.variant.label + ")" : ""}
-                  </span>
-                </div>
-                <div>
-                  <QuantityStepper
-                    value={line.qty}
-                    disabled={line.product.required}
-                    onChange={(n) =>
-                      dispatch({ type: "SET_QTY", key: line.key, qty: n })
-                    }
-                  />
-                  <span className="review-line-price">
-                    {line.product.comparePrice && (
-                      <div className="comparePrice">
-                        {formatPrice(line.product.comparePrice * line.qty)}
+        {groupedLines.map((group) => (
+          <div className="review-lines" key={group.name}>
+            <div className="system-type">{group.name}</div>
+            <div className="items">
+              {group.lines.map((line) => (
+                <div className="review-line" key={line.key}>
+                  <div>
+                    <img
+                      src={line.variant?.image ?? line.product.image}
+                      alt=""
+                    />
+                    <span className="review-item-title">
+                      {line.product.title}
+                      {line.variant ? " (" + line.variant.label + ")" : ""}
+                    </span>
+                  </div>
+                  <div>
+                    <QuantityStepper
+                      value={line.qty}
+                      disabled={line.product.required}
+                      onChange={(n) =>
+                        dispatch({ type: "SET_QTY", key: line.key, qty: n })
+                      }
+                      max={line.product.defaultQty}
+                    />
+
+                    <span className="review-line-price">
+                      {line.product.comparePrice && (
+                        <div className="comparePrice">
+                          {formatPrice(line.product.comparePrice * line.qty)}
+                        </div>
+                      )}{" "}
+                      <div className="currentPrice">
+                        {formatPrice(line.product.price * line.qty)}
                       </div>
-                    )}{" "}
-                    <div className="currentPrice">
-                      {formatPrice(line.product.price * line.qty)}
-                    </div>
-                  </span>
+                    </span>
+                  </div>
                 </div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
-        </div>
+        ))}
 
         <div className="shipping-container">
           <div className="shipping">

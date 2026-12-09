@@ -9,6 +9,7 @@ export interface Product {
   title: string;
   description?: string;
   image: string;
+  defaultQty?: number;
   price: number;
   comparePrice?: number;
   badge?: string;
@@ -18,6 +19,7 @@ export interface Product {
 
 export interface Step {
   id: string;
+  name: string;
   title: string;
   icon: string;
   nextLabel?: string;

@@ -1,3 +1,7 @@
+
+import bundle from "../data/bundle.json";
+import type { BundleData } from "../types";
+
 export interface BundleState {
   quantities: Record<string, number>;
   selectedVariant: Record<string, string>;
@@ -13,11 +17,23 @@ export type BundleAction =
 export const makeKey = (productId: string, variantId?: string) =>
   productId + ":" + (variantId ?? "default");
 
+const data = bundle as BundleData;
+
+function seedQuantities(): Record<string, number> {
+  const out: Record<string, number> = {};
+  for (const step of data.steps) {
+    for (const product of step.products) {
+      if (product.defaultQty) {
+        const variantId = product.variants?.[0]?.id;
+        out[makeKey(product.id, variantId)] = product.defaultQty;
+      }
+    }
+  }
+  return out;
+}
+
 export const initialState: BundleState = {
-  quantities: {
-    "cam-v4:white": 1,
-    "cam-pan-v3:white": 2,
-  },
+  quantities: seedQuantities(),
   selectedVariant: {},
   openStep: 0,
 };

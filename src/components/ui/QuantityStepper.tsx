@@ -4,19 +4,22 @@ interface Props {
   value: number;
   onChange: (value: number) => void;
   disabled?: boolean;
+  max?: number;
 }
 
-export function QuantityStepper({ value, onChange, disabled }: Props) {
+export function QuantityStepper({ value, onChange, disabled, max }: Props) {
+  const atMax = max !== undefined && value >= max;
+
   return (
     <div className="stepper">
       <button
-        disabled={disabled || value <= 1}
+        disabled={disabled || value <= 0}
         onClick={() => onChange(value - 1)}
       >
         −
       </button>
       <span>{value}</span>
-      <button disabled={disabled} onClick={() => onChange(value + 1)}>
+      <button disabled={disabled || atMax} onClick={() => onChange(value + 1)}>
         +
       </button>
     </div>
